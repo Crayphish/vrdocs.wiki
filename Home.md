@@ -1,3 +1,3 @@
 # VR Docs
 
-[[Alternative Setup - Internet Connection Sharing]]
+[[Internet Connection Sharing]]
