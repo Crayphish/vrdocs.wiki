@@ -13,11 +13,17 @@ You will need to know how to log into your dedicated router's web UI (or configu
 | VR stream will not be affected by internet traffic and vice-versa | Internet will not work on HMD when the PC is turned off |
 | No need to access/change internet router settings | ICS will disable itself by default on some Windows installs, see note at bottom of guide to fix this |
 
-## tl;dr
+## You'll need
 
-* Configure a dedicated router to be an "Access Point" with static IP 192.168.137.2/24, gateway 192.168.137.1
+* A VR-dedicated **Wi-Fi router** or access point (strongly advise buying a recommended one from the list on the [Virtual Desktop Discord](http://discord.vrdesktop.net/))
+* A **VR-ready PC** with a spare Ethernet interface
+* A Cat5e or greater **Ethernet cable** long enough to reach your VR playspace from the PC
+
+## tl;dr - if you are familiar with networking
+
+* Configure a dedicated router to be an "Access Point" with static LAN IP 192.168.137.2/24, gateway 192.168.137.1
 * Go into your Windows interface properties for the **internet** (usually Wi-Fi) interface, select "Sharing tab", enable connection sharing to your *other, non-internet* (usually Ethernet) interface.
-* Wi-Fi clients on the router (your VR headset) will get IPs internet access from Windows. Software like Virtual Desktop will discover the PC quickly and connect directly. Router will be reachable from the PC at http://192.168.137.2/.
+* Wi-Fi clients on the router (your VR headset) will get DHCP IPs and Internet access from Windows. Software like Virtual Desktop will discover the PC quickly and connect directly. Router will be reachable from the PC at http://192.168.137.2/.
 * ICS sometimes silently disables and you have to manually turn it off and on again, or follow [this procedure](https://learn.microsoft.com/en-us/troubleshoot/windows-client/networking/ics-not-work-after-computer-or-service-restart) to make it permanent.
 
 ## Detailed Steps
@@ -41,6 +47,6 @@ The following steps use Windows 10 and an Asus RT-AX55 for example images, but t
 
 You're done! Now when you connect your VR Headset to the Wi-Fi of the dedicated router, it will get internet access while ICS is running. You will also be able to reach the router Web UI at http://192.168.137.2/. Virtual Desktop will discover and connect to your PC normally.
 
-**Note**: ICS will automatically, silently disable if no traffic occurs for 4 minutes or the PC is rebooted. If you have a working setup that suddenly starts saying "failed to get IP address" next time you start your headset, this is probably what happened. To get things working again, you will have to manually untick the ICS box in the adapter settings on your PC, click OK then re-tick it and click OK again to re-enable ICS.
+**Note**: ICS will automatically, silently disable if no traffic occurs for 4 minutes or the PC is restarted. If you have a formerly working setup that starts reporting "failed to get IP address" next time you start your headset, this is probably what is happening. To get things working again, you will have to manually untick the ICS box in the adapter settings on your PC, click OK, then re-tick it and click OK again to re-enable ICS.
 
 To ensure ICS remains on indefinitely, follow the steps in this link: https://learn.microsoft.com/en-us/troubleshoot/windows-client/networking/ics-not-work-after-computer-or-service-restart
