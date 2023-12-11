@@ -12,21 +12,15 @@ You will need to know how to log into your dedicated router's web UI (or configu
 |  Ethernet-grade performance from your VR setup | Requires specific router LAN settings |
 | VR stream will not be affected by internet traffic and vice-versa | Internet will not work on HMD when the PC is turned off |
 | No need to access/change internet router settings | ICS will disable itself by default on some Windows installs, see note at bottom of guide to fix this |
+| ICS is considered a 'supported setup' by Virtual Desktop and you can seek help for other issues on their [Discord](http://discord.vrdesktop.net/) | |
 
-## You'll need
+## What You'll Need
 
 * A VR-dedicated **Wi-Fi router** or access point (strongly advise buying a recommended one from the list on the [Virtual Desktop Discord](http://discord.vrdesktop.net/))
 * A **VR-ready PC** with a spare Ethernet interface
 * A Cat5e or greater **Ethernet cable** long enough to reach your VR playspace from the PC
 
-## tl;dr - if you are familiar with networking
-
-* Configure a dedicated router to be an "Access Point" with static LAN IP 192.168.137.2/24, gateway 192.168.137.1
-* Go into your Windows interface properties for the **internet** (usually Wi-Fi) interface, select "Sharing tab", enable connection sharing to your *other, non-internet* (usually Ethernet) interface.
-* Wi-Fi clients on the router (your VR headset) will get DHCP IPs and Internet access from Windows. Software like Virtual Desktop will discover the PC quickly and connect directly. Router will be reachable from the PC at http://192.168.137.2/.
-* ICS sometimes silently disables and you have to manually turn it off and on again, or follow [this procedure](https://learn.microsoft.com/en-us/troubleshoot/windows-client/networking/ics-not-work-after-computer-or-service-restart) to make it permanent.
-
-## Detailed Steps
+## How To Setup
 The following steps use Windows 10 and an Asus RT-AX55 for example images, but the process is similar on other routers and Win 11 setups:
 
 1. Enable "Access Point mode" or equivalent on your VR router. If the router asks for LAN IP settings, select manual/static IP and follow the next step.<br/> ![RT-AX55 AP mode example](asus-ap-mode.png)
