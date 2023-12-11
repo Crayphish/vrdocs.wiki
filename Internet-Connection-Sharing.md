@@ -1,7 +1,7 @@
-# Alternative Setup – Internet Connection Sharing
-
 ![Thanks to DenTechs for this example diagram.](ics.png)<br/>
-*Thanks to DenTechs for this example diagram*
+*An example of a VR streaming setup that uses Internet Connection Sharing to grant the VR headset Internet access. Thanks to DenTechs for this example diagram*
+
+## Overview
 
 An **"Internet Connection Sharing" (ICS) setup** is recommended when you have to use Wi-Fi to connect to the internet on your VR-ready PC, but want to use the Ethernet port on the PC with a dedicated router to get good VR performance. Windows will create a separate network and behave as a router, sharing the Wi-Fi internet connection to the ethernet port, granting the VR headset internet access. The VR stream itself will have a direct PC connection via this network, but will still be able to reach the internet.
 
