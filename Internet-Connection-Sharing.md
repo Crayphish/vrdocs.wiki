@@ -35,7 +35,11 @@ Give the router the following LAN IP settings (Windows uses a fixed subnet and g
 | **Subnet** | 255.255.255.0  (or /24) |
 | **Gateway** | 192.168.137.1 |
 
+**NOTE: After changing these settings, you will no longer be able to reach the router config UI. This is normal, and you will be able to reach it again after ICS is enabled.**
+
 ![RT-AX55 LAN settings example](asus-lan.png)
+
+
 If you weren't already using it to configure the router, you can now plug the PC Ethernet port into a **LAN** port on the router.
 
 ### Step 3 - Enable ICS in Windows
