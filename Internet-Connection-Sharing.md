@@ -20,14 +20,48 @@ In an ICS setup, Windows will create a separate network on Ethernet, and "share"
 * A **VR-ready PC** with a spare Ethernet interface
 * A Cat5e or greater **Ethernet cable** long enough to reach your VR playspace from the PC
 
+
 ## Setup Procedure
 You will need to know how to log into your dedicated router's web UI (or configuration interface) for this setup. The following steps use Windows 10 and an Asus RT-AX55 for example images, but the process is similar on other routers and Win 11 setups. If you're not sure, consult your router's user manual.
 
-### Step 1 - Enable Access Point Mode
-Enable "Access Point mode" or equivalent on your VR router. If the router asks for LAN IP settings, select manual/static IP and follow the next step.<br/> ![RT-AX55 AP mode example](asus-ap-mode.png)
 
-### Step 2 - Configure Static LAN IP
-Give the router the following LAN IP settings (Windows uses a fixed subnet and gateway for ICS, so these will always be the same):
+### Step 1 - Set your Router to Access Point Mode
+Enable "Access Point mode" or equivalent on your VR router.<br/> ![RT-AX55 AP mode example](asus-ap-mode.png)
+After enabling this feature, many routers will warn that the web interface address will change or become unavailable. This is normal until Step 4.
+
+
+### Step 2 - Enable Internet Connection Sharing in Windows
+Go into adapter options in Windows, right click on your Internet interface (usually Wi-Fi), select Properties.<br/> ![Win10 Network Connections example](ethernet-interfaces.png)
+
+Click the Sharing tab and enable "Allow other network users to connect through this computer's Internet connection". If there is a drop down, select the Ethernet interface. Click OK.<br/> ![Win10 ICS example](sharing.png)
+
+### Step 3 - Check Router-to-PC Connection and Reboot Router
+If not already, your router should be connected from a **LAN** port to the Ethernet port on your PC using a Cat-5e or greater spec cable.
+
+Now that ICS is enabled, the router is in AP mode, and the PC and router are connected correctly: reboot or power cycle your router.
+
+
+### Step 4 - Find your VR router's new IP address
+
+After a short wait for the router to fully reboot, it should now have a new address in the 192.168.137.x range which you need to find and confirm.
+
+You can open Command Prompt on your machine and use the command "arp -a" to get Windows to list all IP addresses it has seen recently, and look for the "Interface: 192.168.137.1" section:<br/>
+![arp command](arp-command.png)
+![arp example](arp-example.png)
+
+Make a note of each IP address in the .192.168.137.x range (excluding .1 and .255), and use your internet browser to browse to each address in the arp list until your router's web UI appears:<br/>
+ ![address example](address-example.png)
+
+If one of these addresses shows your router's Web UI, then you're done: You have created a separate little network between your PC, Router and Headset that Windows is managing IPs and sharing internet to. You can connect your VR headset to the Wi-Fi AP of your router and use it for Virtual Desktop or other internet-required apps. **You should still optimize your router's Wi-Fi settings if you haven't already.**
+
+
+### Optional Step - Configure Static Address for your VR router
+
+You might have to reach your VR router's Web UI for configuration changes to improve VR performance (Wi-Fi optimization, SSID/channel changes, etc.). By default; Windows will give your router a random address in the 192.168.137.x range that will change over time that you will need to find in the "arp -a" list whenever it changes. However, most routers allow you to set a static address instead and make the router always accessible from the same place.
+
+**Note: Some routers won't accept a static address in AP mode - there have been reports in the VD Discord of MSI or GL.iNet routers that insist on having a dynamic IP when set in AP mode.**
+
+Give the router the following LAN IP settings:
 
 |  | Setting |
 | --- | --- |
@@ -35,28 +69,32 @@ Give the router the following LAN IP settings (Windows uses a fixed subnet and g
 | **Subnet** | 255.255.255.0  (or /24) |
 | **Gateway** | 192.168.137.1 |
 
-**NOTE: After changing these settings, you will no longer be able to reach the router config UI. This is normal, and you will be able to reach it again after ICS is enabled.**
+
 
 ![RT-AX55 LAN settings example](asus-lan.png)
 
-
-If you weren't already using it to configure the router, you can now plug the PC Ethernet port into a **LAN** port on the router.
-
-### Step 3 - Enable ICS in Windows
-Go into adapter options in Windows, right click on your Internet interface (usually Wi-Fi), select Properties.<br/> ![Win10 Network Connections example](ethernet-interfaces.png)
-
-Click the Sharing tab and enable "Allow other network users to connect through this computer's Internet connection". If there is a drop down, select the Ethernet interface. Click OK.<br/> ![Win10 ICS example](sharing.png)
+**After changing this setting, your router Web UI will always be available at http://192.168.137.2.**
 
 
-All done! Now when you connect your VR Headset to the Wi-Fi of the dedicated router, it will get internet access while ICS is running. You will also be able to reach the router Web UI at http://192.168.137.2/. Virtual Desktop will discover and connect to your PC normally.
+## tl;dr - Quick Setup
+
+1. On your VR router, configure the router for "Access Point mode"
+2. On your PC, enable Internet Connection Sharing on your Internet (usually Wi-Fi) interface, and select your Ethernet interface in the drop down if prompted
+3. Plug your PC Ethernet port into one of your router's LAN ports.
+4. Power cycle the router and wait a minute for the router to reboot.
+5. On your PC, open Command Prompt and issue the command "arp -a". Try to browse to each of the 192.168.137.x addresses in the resulting list until you find your router's Web UI.
+6. If you reach your router's Web UI, then everything is setup correctly and you can use the router's Wi-Fi for VR.
 
 
 ## FAQ/Misc
+
+### My HMD "Failed to Obtain IP Address" when connecting to the VR router Wi-Fi
+
+This usually means that ICS is not running, or the router is not properly plugged in from the LAN to the PC ethernet properly. Some routers require specific ports to be used in AP mode; check your router's manual to see which port the manufacturer expects you to use, or follow any instructions about ports mentioned in the Web UI when you change the router into AP mode. 9/10 times any of the LAN ports will work.
+
+If you had your VR setup working, but then the headset started saying this when connecting to Wi-Fi after a reboot/sleep, see below.
 
 ### ICS turns itself off / setup worked but then stopped working after some time, or PC reboot
 ICS will automatically, silently disable if no traffic occurs for 4 minutes or the PC is restarted. If you had a working setup but the headset Wi-Fi settings are reporting "failed to get IP address" since then, ICS has probably been disabled. To get things working again, you will have to manually untick the ICS box in the adapter settings on your PC, click OK, then re-tick it and click OK again to re-enable ICS.
 
 To ensure ICS remains on indefinitely, follow the steps in this link: https://learn.microsoft.com/en-us/troubleshoot/windows-client/networking/ics-not-work-after-computer-or-service-restart
-
-### Optional Static Settings for VR Headset
-If you primarily use your headset for PCVR, you might not need/want to have your VR headset always connected to the internet whenever the PC is on. In the ICS setup, Windows only hands out DHCP addresses whenever ICS is enabled. If you set static IP settings for your Wi-Fi SSID within the VR Headset (*eg.* IP: 192.168.137.3, Gateway: 192.168.137.1), you can continue to use your headset for PCVR even when the VR headset has no internet access. You will need to re-enable ICS whenever you need to update the headset/apps, and Virtual Desktop requires at least one connection while the headset is online per update to verify and cache the application license.
