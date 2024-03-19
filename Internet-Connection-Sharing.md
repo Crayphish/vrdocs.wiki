@@ -55,7 +55,23 @@ Make a note of each IP address in the .192.168.137.x range (excluding .1 and .25
 If one of these addresses shows your router's Web UI, then you're done: You have created a separate little network between your PC, Router and Headset that Windows is managing IPs and sharing internet to. You can connect your VR headset to the Wi-Fi AP of your router and use it for Virtual Desktop or other internet-required apps. **You should still optimize your router's Wi-Fi settings if you haven't already.**
 
 
-### Optional Step - Configure Static Address for your VR router
+### \[Optional\] Step 5 - Enable ICS to persist across reboots
+
+By default, ICS will silently turn itself off if the computer goes to sleep or is restarted. When this happens, your VR setup will stop working (HMD will not be able to get an IP address) until you *manually disable and then re-enable ICS via the tickbox in the interface properties*.
+
+You can configure Windows to keep ICS enabled across reboots by doing the following:
+
+* Hit Start, type "services", and select the Services system app<br/> ![services system app in start](win-services.png)
+* In the new window, scroll through the list to find "Internet Connection Sharing (ICS)". Right click it, and select "Properties"<br/>![ics service in listing](win-ics.png)
+* In the properties window, there should be a "Startup Type" dropdown. Open this, set it to Automatic, hit Apply, and click OK.<br/>![ics automatic startup settings](ics-config.png)
+
+In some versions of Windows 10, you may also need to add a registry key to stop ICS from disabling across reboots. If your setup stops working after doing the above steps and rebooting, see [here](https://learn.microsoft.com/en-us/troubleshoot/windows-client/networking/ics-not-work-after-computer-or-service-restart) for the additional registry key steps.
+
+*Microsoft regularly changes the behavior of ICS. You may wish to use a script instead to restore ICS after sleep or reboot. If so, you can use DenTech's powershell script [available on the Virtual Desktop discord](https://discord.com/channels/564087419918483486/692030889932095529/1178882282229075978).*
+
+
+
+### \[Optional\] Step 6 - Configure Static Address for your VR router
 
 You might have to reach your VR router's Web UI for configuration changes to improve VR performance (Wi-Fi optimization, SSID/channel changes, etc.). By default; Windows will give your router a random address in the 192.168.137.x range that will change over time that you will need to find in the "arp -a" list whenever it changes. However, most routers allow you to set a static address instead and make the router always accessible from the same place.
 
@@ -92,9 +108,14 @@ Give the router the following LAN IP settings:
 
 This usually means that ICS is not running, or the router is not properly plugged in from the LAN to the PC ethernet properly. Some routers require specific ports to be used in AP mode; check your router's manual to see which port the manufacturer expects you to use, or follow any instructions about ports mentioned in the Web UI when you change the router into AP mode. 9/10 times any of the LAN ports will work.
 
-If you had your VR setup working, but then the headset started saying this when connecting to Wi-Fi after a reboot/sleep, see below.
+If you had your VR setup working, but then the headset started saying this when connecting to Wi-Fi after a reboot/sleep, check Step 5 above for a solution.
 
-### ICS turns itself off / setup worked but then stopped working after some time, or PC reboot
-ICS will automatically, silently disable if no traffic occurs for 4 minutes or the PC is restarted. If you had a working setup but the headset Wi-Fi settings are reporting "failed to get IP address" since then, ICS has probably been disabled. To get things working again, you will have to manually untick the ICS box in the adapter settings on your PC, click OK, then re-tick it and click OK again to re-enable ICS.
 
-To ensure ICS remains on indefinitely, follow the steps in this link: https://learn.microsoft.com/en-us/troubleshoot/windows-client/networking/ics-not-work-after-computer-or-service-restart
+### VR Setup Stops Working After Not Being Used for a Short Period
+
+ICS has probably turned itself off. See Optional Step 5 above.
+
+
+### Speedtest in Headset is Worse than Connecting to Main Wi-Fi
+
+This is usually because in ICS, your Windows PC is routing all the internet traffic to your headset and can result in a performance hit to internet traffic. However, VR traffic (directly between PC and HMD) will be as good if not faster. Your Internet speed does not affect your VR performance; it happens all within your network without the internet involved.
