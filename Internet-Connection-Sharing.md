@@ -33,7 +33,7 @@ After enabling this feature, many routers will warn that the web interface addre
 ### Step 2 - Enable Internet Connection Sharing in Windows
 Go into adapter options in Windows, right click on your Internet interface (usually Wi-Fi), select Properties.<br/> ![Win10 Network Connections example](ethernet-interfaces.png)
 
-Click the Sharing tab and enable "Allow other network users to connect through this computer's Internet connection". If there is a drop down, select the Ethernet interface. Click OK.<br/> ![Win10 ICS example](sharing.png)
+Click the Sharing tab and enable "Allow other network users to connect through this computer's Internet connection". If there is a drop down, select the Ethernet interface. *If there is no drop down, you only need to click the highlighted box.* Click OK.<br/> ![Win10 ICS example](sharing.png)
 
 ### Step 3 - Check Router-to-PC Connection and Reboot Router
 If not already, your router should be connected from a **LAN** port to the Ethernet port on your PC using a Cat-5e or greater spec cable.
