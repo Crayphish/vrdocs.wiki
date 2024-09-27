@@ -77,6 +77,8 @@ You might have to reach your VR router's Web UI for configuration changes to imp
 
 **Note: Some routers won't accept a static address in AP mode - there have been reports in the VD Discord of MSI or GL.iNet routers that insist on having a dynamic IP when set in AP mode.**
 
+**DO NOT input these settings into any WAN or "Internet" field, or anything that mentions PPPoE/IPoE, that is the wrong place and is meant for when you are using the router as a main internet gateway, you need to find the LAN IP settings instead)**
+
 Give the router the following LAN IP settings:
 
 |  | Setting |
