@@ -29,6 +29,8 @@ You will need to know how to log into your dedicated router's web UI (or configu
 Enable "Access Point mode" or equivalent on your VR router.<br/> ![RT-AX55 AP mode example](asus-ap-mode.png)
 After enabling this feature, many routers will warn that the web interface address will change or become unavailable. This is normal until Step 4.
 
+🌏
+
 
 ### Step 2 - Enable Internet Connection Sharing in Windows
 Press the Win Key + R to open the Run box, and type "ncpa.cpl" without quotes and click OK.<br/> ![Run ncpa.cpl dialog example](run.png)
@@ -40,11 +42,15 @@ Click the Sharing tab and enable "Allow other network users to connect through t
 
 **IMPORTANT NOTE: You will need to follow this step every time you reboot Windows, or don't use VR for a while, as Windows will silently turn off the feature that makes this work (it will even leave the sharing box ticked so you will have to untick it, click OK, then retick it), unless you do the entirety of Optional Step 5. Whenever you are having trouble with your headset connecting, you should follow this step as it will force Windows to restart ICS.**
 
+🌏
+
 
 ### Step 3 - Check Router-to-PC Connection and Reboot Router
 If not already, your router should be connected from a **LAN** port to the Ethernet port on your PC using a Cat-5e or greater spec cable.
 
 Now that ICS is enabled, the router is in AP mode, and the PC and router are connected correctly: reboot or power cycle your router.
+
+🌏
 
 
 ### Step 4 - Find your VR router's new IP address
@@ -59,6 +65,8 @@ Make a note of each IP address in the .192.168.137.x range (excluding .1 and .25
  ![address example](address-example.png)
 
 If one of these addresses shows your router's Web UI, then you're done: You have created a separate little network between your PC, Router and Headset that Windows is managing IPs and sharing internet to. You can connect your VR headset to the Wi-Fi AP of your router and use it for Virtual Desktop or other internet-required apps. **You should still optimize your router's Wi-Fi settings if you haven't already.**
+
+🌏
 
 
 ### \[Optional\] Step 5 - Enable ICS to persist across reboots
@@ -75,6 +83,7 @@ You may also need to add a registry key to stop ICS from disabling across reboot
 
 *Microsoft regularly changes the behavior of ICS. You may wish to use a script instead to restore ICS after sleep or reboot. If so, you can use DenTech's powershell script [available on the Virtual Desktop discord](https://discord.com/channels/564087419918483486/692030889932095529/1178882282229075978).*
 
+🌏
 
 
 ### \[Optional\] Step 6 - Configure Static Address for your VR router
@@ -99,6 +108,8 @@ Give the router the following LAN IP settings:
 
 **After changing this setting, your router Web UI will always be available at http://192.168.137.2.**
 
+🌏
+
 
 ## tl;dr - Quick Setup
 
@@ -121,7 +132,7 @@ If you had your VR setup working, but then the headset started saying this when 
 
 ### VR Setup Stops Working After Not Being Used for a Short Period
 
-ICS has probably turned itself off. See Optional Step 5 above.
+ICS has probably turned itself off. See Optional Step 5 above which will ensure ICS stays enabled, or repeat Step 2 (including unticking the share box and hitting OK) to re-enable ICS.
 
 
 ### Speedtest in Headset is Worse than Connecting to Main Wi-Fi
