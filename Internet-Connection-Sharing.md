@@ -31,9 +31,15 @@ After enabling this feature, many routers will warn that the web interface addre
 
 
 ### Step 2 - Enable Internet Connection Sharing in Windows
-Go into adapter options in Windows, right click on your Internet interface (usually Wi-Fi), select Properties.<br/> ![Win10 Network Connections example](ethernet-interfaces.png)
+Press the Win Key + R to open the Run box, and type "ncpa.cpl" without quotes and click OK.<br/> ![Run ncpa.cpl dialog example](run.png)
+
+
+Right click on your Internet interface **(usually Wi-Fi)**, select Properties.<br/> ![Win10 Network Connections example](ethernet-interfaces.png)
 
 Click the Sharing tab and enable "Allow other network users to connect through this computer's Internet connection". If there is a drop down, select the Ethernet interface. *If there is no drop down, you only need to click the highlighted box.* Click OK.<br/> ![Win10 ICS example](sharing.png)
+
+**IMPORTANT NOTE: You will need to follow this step every time you reboot Windows, or don't use VR for a while, as Windows will silently turn off the feature that makes this work (it will even leave the sharing box ticked so you will have to untick it, click OK, then retick it), unless you do the entirety of Optional Step 5. Whenever you are having trouble with your headset connecting, you should follow this step as it will force Windows to restart ICS.**
+
 
 ### Step 3 - Check Router-to-PC Connection and Reboot Router
 If not already, your router should be connected from a **LAN** port to the Ethernet port on your PC using a Cat-5e or greater spec cable.
@@ -65,7 +71,7 @@ You can configure Windows to keep ICS enabled across reboots by doing the follow
 * In the new window, scroll through the list to find "Internet Connection Sharing (ICS)". Right click it, and select "Properties"<br/>![ics service in listing](win-ics.png)
 * In the properties window, there should be a "Startup Type" dropdown. Open this, set it to Automatic, hit Apply, and click OK.<br/>![ics automatic startup settings](ics-config.png)
 
-In some versions of Windows 10, you may also need to add a registry key to stop ICS from disabling across reboots. If your setup stops working after doing the above steps and rebooting, see [here](https://learn.microsoft.com/en-us/troubleshoot/windows-client/networking/ics-not-work-after-computer-or-service-restart) for the additional registry key steps.
+You may also need to add a registry key to stop ICS from disabling across reboots. If your setup stops working after doing the above steps and rebooting, see [here](https://learn.microsoft.com/en-us/troubleshoot/windows-client/networking/ics-not-work-after-computer-or-service-restart) for the additional registry key steps.
 
 *Microsoft regularly changes the behavior of ICS. You may wish to use a script instead to restore ICS after sleep or reboot. If so, you can use DenTech's powershell script [available on the Virtual Desktop discord](https://discord.com/channels/564087419918483486/692030889932095529/1178882282229075978).*
 
