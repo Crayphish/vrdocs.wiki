@@ -78,7 +78,7 @@ You can configure Windows to keep ICS enabled across reboots by doing the follow
 * Hit Start, type "services", and select the Services system app<br/> ![services system app in start](win-services.png)
 * In the new window, scroll through the list to find "Internet Connection Sharing (ICS)". Right click it, and select "Properties"<br/>![ics service in listing](win-ics.png)
 * In the properties window, there should be a "Startup Type" dropdown. Open this, set it to Automatic, hit Apply, and click OK.<br/>![ics automatic startup settings](ics-config.png)
-* Add the following registry key from the "Resolution" section on [this page](https://learn.microsoft.com/en-us/troubleshoot/windows-client/networking/ics-not-work-after-computer-or-service-restart) (Page says Windows 10 but this key is also required for Windows 11)
+* Download <a href="https://github.com/Crayphish/vrdocs/raw/refs/heads/main/ics/ics-persist-reboot.reg" download="ics-persist-reboot.reg">this reg file</a> and run it to add a required registry key for ICS to keep running. If this doesn't work or you want to add it manually, check the "Resolution" section on [this page](https://learn.microsoft.com/en-us/troubleshoot/windows-client/networking/ics-not-work-after-computer-or-service-restart) (Page says Windows 10 but this key is also required for Windows 11)
 
 If you followed the steps correctly, after rebooting your machine, your headset should still be able to connect to your VR Wi-Fi AP and access the internet through it.
 
