@@ -64,7 +64,9 @@ You can open Command Prompt on your machine and use the command "arp -a" to get 
 Make a note of each IP address in the .192.168.137.x range (excluding .1 and .255), and use your internet browser to browse to each address in the arp list until your router's web UI appears:<br/>
  ![address example](address-example.png)
 
-If one of these addresses shows your router's Web UI, then you're done: You have created a separate little network between your PC, Router and Headset that Windows is managing IPs and sharing internet to. You can connect your VR headset to the Wi-Fi AP of your router and use it for Virtual Desktop or other internet-required apps. **You should still optimize your router's Wi-Fi settings if you haven't already.**
+If one of these addresses shows your router's Web UI, then you're done: You have created a separate little network between your PC, Router and Headset that Windows is managing IPs and sharing internet to. You can connect your VR headset to the Wi-Fi AP of your router and use it for Virtual Desktop or other internet-required apps. 
+
+**If you haven't done so, it's now time to check that your router's Wi-Fi settings are optimized for VR.** You can check the #start-here channel on the [Virtual Desktop Discord](https://discord.com/invite/rYaXMYsS), or [this guide on reddit](https://www.reddit.com/r/OculusQuest/wiki/faq/virtualdesktop/#wiki_tips_and_tricks) by [u/webheadVR](https://www.reddit.com/user/webheadVR/) which covers the same basic points, which mainly rely on adjusting settings in your dedicated router's web interface.
 
 🌏
 
