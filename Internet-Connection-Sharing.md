@@ -9,7 +9,7 @@ If you have no choice but to use your PC's Wi-Fi for internet, you can still use
 
 ## What You'll Need
 
-* (For Wireless VR) A **Wi-Fi router** or access point separate from your internet one **OR** (For Wired VR) A **USB-C to Ethernet Adapter** to plug your headset directly into your PC. Check the [Virtual Desktop Discord](http://discord.vrdesktop.net/) for recommendations for either piece of hardware.
+* (For Wireless VR) A **Wi-Fi router** or access point separate from your internet one **OR**<br/> (For Wired VR) A **USB-C to Ethernet Adapter** to plug your headset directly into your PC.<br/> Check the [Virtual Desktop Discord](http://discord.vrdesktop.net/) for recommendations for either piece of hardware.
 * A **VR-ready PC** with an unused Ethernet interface
 * A Cat5e or greater **Ethernet cable** long enough to reach your VR playspace or headset from the PC
 
